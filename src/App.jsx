@@ -87,7 +87,7 @@ function App() {
   const NAVBAR_H = 64;
 
   return (
-    <div style={{ background: '#0a0f1e', minHeight: '100vh', fontFamily: "'Inter', sans-serif" }}>
+    <div className="app-bg" style={{ minHeight: '100vh', fontFamily: "'Inter', sans-serif" }}>
       {/* Sidebar */}
       <Sidebar
         activeView={activeView}
