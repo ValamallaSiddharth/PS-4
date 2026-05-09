@@ -105,9 +105,52 @@ export const statCardsData = [
 
 // ─── Insights ─────────────────────────────────────────────────────────────────
 export const insightsData = [
-  { id: 1, icon: 'TrendingUp',    color: 'cyan',   title: 'UPI payments up 32% this week',        desc: 'Digital payments are now the preferred method for 60% of customers.', badge: 'Trending'        },
-  { id: 2, icon: 'Star',         color: 'purple', title: 'Basmati Rice is the #1 product today',  desc: 'Sold 42 units today — 18% above daily average.', badge: 'Top Seller'       },
-  { id: 3, icon: 'AlertTriangle',color: 'amber',  title: '5 products are critically low in stock', desc: 'Wheat Flour, Chana Dal, Salt, Mustard Oil & Ghee need immediate restocking.', badge: 'Action Required' },
-  { id: 4, icon: 'Users',        color: 'green',  title: 'Customer credits increased this month',  desc: 'Total outstanding credit is ₹22,700 — review overdue accounts.', badge: 'Alert'            },
-  { id: 5, icon: 'Package',      color: 'blue',   title: 'Friday is your peak sales day',          desc: 'Average revenue on Fridays is 42% higher than other weekdays.', badge: 'Insight'          },
+  {
+    id: 1, icon: 'TrendingUp', color: 'cyan',
+    badge: 'Trending',
+    title: 'UPI payments up 32% this week',
+    desc: 'Digital payments are now the preferred method for 60% of your customers.',
+    metric: '+32%', metricLabel: 'vs last week', metricUp: true,
+    sparkValues: [40, 55, 48, 70, 62, 88, 95],
+  },
+  {
+    id: 2, icon: 'Star', color: 'purple',
+    badge: 'Top Seller',
+    title: 'Basmati Rice is your #1 product',
+    desc: 'Sold 42 units today — 18% above daily average. Consider stocking extra.',
+    metric: '42 units', metricLabel: 'sold today', metricUp: true,
+    sparkValues: [30, 42, 38, 55, 60, 48, 72],
+  },
+  {
+    id: 3, icon: 'AlertTriangle', color: 'amber',
+    badge: 'Action Required',
+    title: '6 products critically low in stock',
+    desc: 'Wheat Flour, Chana Dal, Salt, Mustard Oil, Coriander & Desi Ghee need restocking.',
+    metric: '6 items', metricLabel: 'need restock', metricUp: false,
+    sparkValues: [80, 60, 45, 30, 20, 12, 6],
+  },
+  {
+    id: 4, icon: 'Users', color: 'green',
+    badge: 'Alert',
+    title: 'Outstanding credit is ₹22,700',
+    desc: '3 customers are near or over their credit limit. Review overdue accounts soon.',
+    metric: '₹22,700', metricLabel: 'outstanding', metricUp: false,
+    sparkValues: [20, 28, 32, 38, 42, 40, 45],
+  },
+  {
+    id: 5, icon: 'Package', color: 'blue',
+    badge: 'Insight',
+    title: 'Friday is your peak sales day',
+    desc: 'Average Friday revenue is 42% higher than weekdays. Plan stock accordingly.',
+    metric: '+42%', metricLabel: 'vs weekday avg', metricUp: true,
+    sparkValues: [50, 55, 52, 60, 58, 95, 70],
+  },
+  {
+    id: 6, icon: 'BarChart2', color: 'rose',
+    badge: 'Monthly High',
+    title: 'Best revenue month so far: Oct',
+    desc: 'October recorded ₹1,42,000 — a new high. December is projected to beat it.',
+    metric: '₹1,42,000', metricLabel: 'peak month', metricUp: true,
+    sparkValues: [62, 75, 68, 82, 78, 95, 100],
+  },
 ];
