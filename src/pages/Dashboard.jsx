@@ -7,47 +7,53 @@ import InsightsPanel from '../components/InsightsPanel';
 import LowStockAlerts from '../components/LowStockAlerts';
 import { statCardsData } from '../data/mockData';
 
+const SectionDivider = ({ label, sub }) => (
+  <div style={{ marginBottom: 20 }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4 }}>
+      <div style={{ width: 3, height: 20, borderRadius: 2, background: 'linear-gradient(180deg,#06b6d4,#8b5cf6)', flexShrink: 0 }} />
+      <h2 style={{ fontSize: 16, fontWeight: 800, color: '#f1f5f9', letterSpacing: '-0.01em' }}>{label}</h2>
+    </div>
+    {sub && <p style={{ fontSize: 12, color: '#475569', paddingLeft: 13 }}>{sub}</p>}
+  </div>
+);
+
 const Dashboard = ({ products }) => (
-  <div className="space-y-6">
-    {/* Stat Cards */}
-    <div>
-      <h2 className="text-base font-bold text-white mb-4">Overview</h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        {statCardsData.map((card, i) => (
-          <StatCard key={card.id} {...card} delay={i * 80} />
-        ))}
+  <div style={{ display: 'flex', flexDirection: 'column', gap: 40 }}>
+    {/* ── Overview Stats ── */}
+    <section>
+      <SectionDivider label="Overview" sub="Live metrics for today's store performance" />
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 16 }}>
+        {statCardsData.map((card, i) => <StatCard key={card.id} {...card} delay={i * 80} />)}
       </div>
-    </div>
+    </section>
 
-    {/* Sales Charts */}
-    <div>
-      <h2 className="text-base font-bold text-white mb-4">Sales Analytics</h2>
+    {/* ── Sales Charts ── */}
+    <section>
+      <SectionDivider label="Sales Analytics" sub="Payment method breakdown and monthly revenue trend" />
       <SalesCharts />
-    </div>
+    </section>
 
-    {/* Product Analytics */}
-    <div>
-      <h2 className="text-base font-bold text-white mb-4">Product Performance</h2>
+    {/* ── Product Analytics ── */}
+    <section>
+      <SectionDivider label="Product Performance" sub="Best sellers and category revenue distribution" />
       <ProductAnalytics />
-    </div>
+    </section>
 
-    {/* Payment Analytics */}
-    <div>
-      <h2 className="text-base font-bold text-white mb-4">Payment Analytics</h2>
+    {/* ── Payment Analytics ── */}
+    <section>
+      <SectionDivider label="Payment Analytics" sub="Revenue share by payment method" />
       <PaymentAnalytics />
-    </div>
+    </section>
 
-    {/* Insights + Low Stock */}
-    <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
-      <div>
-        <h2 className="text-base font-bold text-white mb-4">Smart Insights</h2>
-        <InsightsPanel />
-      </div>
-      <div>
-        <h2 className="text-base font-bold text-white mb-4">Inventory Alerts</h2>
-        <LowStockAlerts products={products} />
-      </div>
-    </div>
+    {/* ── Smart Insights ── (full width) */}
+    <section>
+      <InsightsPanel />
+    </section>
+
+    {/* ── Inventory Alerts ── (full width) */}
+    <section>
+      <LowStockAlerts products={products} />
+    </section>
   </div>
 );
 
