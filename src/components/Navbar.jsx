@@ -1,85 +1,80 @@
 import React, { useState } from 'react';
-import {
-  Search,
-  Bell,
-  Sun,
-  Moon,
-  ChevronDown,
-  User,
-} from 'lucide-react';
+import { Search, Bell, Sun, Moon, User, ChevronDown } from 'lucide-react';
 
-const Navbar = ({ darkMode, onToggleDark }) => {
-  const [searchFocus, setSearchFocus] = useState(false);
+const viewTitles = {
+  pos:          { title: 'POS System',         sub: 'Point of Sale — Sell & Bill' },
+  analytics:    { title: 'Analytics Dashboard', sub: 'Sales trends & business insights' },
+  transactions: { title: 'Transactions',        sub: 'Full payment & order history' },
+  settings:     { title: 'Settings',            sub: 'Configure your store' },
+};
+
+const Navbar = ({ activeView, sidebarWidth, darkMode, onToggleDark }) => {
+  const [focused, setFocused] = useState(false);
+  const { title, sub } = viewTitles[activeView] || viewTitles.pos;
 
   return (
-    <header
-      className="fixed top-0 right-0 z-20 flex items-center justify-between px-6 py-3.5 glass"
+    <header className="fixed top-0 right-0 z-20 flex items-center justify-between px-5 py-3"
       style={{
-        left: 'var(--sidebar-width, 240px)',
-        borderBottom: '1px solid rgba(99, 102, 241, 0.2)',
+        left: sidebarWidth,
+        height: 64,
+        background: 'rgba(10,15,30,0.88)',
+        backdropFilter: 'blur(16px)',
+        borderBottom: '1px solid rgba(99,102,241,0.18)',
         transition: 'left 0.3s ease',
-      }}
-    >
-      {/* Left: Title + Breadcrumb */}
+      }}>
+      {/* Left */}
       <div>
-        <h1 className="text-base font-semibold text-white leading-tight">
-          Merchant Dashboard
-        </h1>
-        <p className="text-xs text-slate-500">
-          {new Date().toLocaleDateString('en-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
-        </p>
+        <h1 className="text-sm font-bold text-white leading-tight">{title}</h1>
+        <p className="text-xs text-slate-500">{sub}</p>
       </div>
 
-      {/* Right: Actions */}
-      <div className="flex items-center gap-3">
+      {/* Right */}
+      <div className="flex items-center gap-2.5">
         {/* Search */}
-        <div
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl transition-all duration-300 ${
-            searchFocus
-              ? 'bg-cyan-500/10 border border-cyan-500/50 shadow-lg shadow-cyan-500/10'
-              : 'bg-slate-800/60 border border-slate-700/50'
-          }`}
-        >
-          <Search size={15} className={searchFocus ? 'text-cyan-400' : 'text-slate-500'} />
-          <input
-            type="text"
-            placeholder="Search anything..."
-            onFocus={() => setSearchFocus(true)}
-            onBlur={() => setSearchFocus(false)}
-            className="bg-transparent text-sm text-white placeholder-slate-500 outline-none w-48 md:w-64"
-          />
+        <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl transition-all duration-200"
+          style={{
+            background: focused ? 'rgba(6,182,212,0.08)' : 'rgba(30,41,59,0.8)',
+            border: focused ? '1px solid rgba(6,182,212,0.4)' : '1px solid rgba(51,65,85,0.6)',
+          }}>
+          <Search size={14} style={{ color: focused ? '#06b6d4' : '#64748b' }} />
+          <input type="text" placeholder="Search..."
+            onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
+            className="bg-transparent text-xs text-white placeholder-slate-500 outline-none w-40 md:w-56" />
         </div>
 
         {/* Notifications */}
-        <button className="relative p-2.5 rounded-xl bg-slate-800/60 border border-slate-700/50 text-slate-400 hover:text-cyan-400 hover:border-cyan-500/30 hover:bg-cyan-500/10 transition-all duration-200">
-          <Bell size={17} />
-          <span
-            className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full"
-            style={{ background: '#06b6d4', boxShadow: '0 0 6px rgba(6,182,212,0.8)' }}
-          />
+        <button className="relative p-2.5 rounded-xl transition-all duration-200"
+          style={{ background: 'rgba(30,41,59,0.8)', border: '1px solid rgba(51,65,85,0.5)', color: '#64748b' }}
+          onMouseEnter={e => { e.currentTarget.style.color = '#06b6d4'; e.currentTarget.style.borderColor = 'rgba(6,182,212,0.3)'; }}
+          onMouseLeave={e => { e.currentTarget.style.color = '#64748b'; e.currentTarget.style.borderColor = 'rgba(51,65,85,0.5)'; }}>
+          <Bell size={16} />
+          <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-cyan-400"
+            style={{ boxShadow: '0 0 6px rgba(6,182,212,0.8)' }} />
         </button>
 
-        {/* Dark Mode Toggle */}
-        <button
-          onClick={onToggleDark}
-          className="p-2.5 rounded-xl bg-slate-800/60 border border-slate-700/50 text-slate-400 hover:text-amber-400 hover:border-amber-500/30 hover:bg-amber-500/10 transition-all duration-200"
-        >
-          {darkMode ? <Sun size={17} /> : <Moon size={17} />}
+        {/* Dark mode */}
+        <button onClick={onToggleDark}
+          className="p-2.5 rounded-xl transition-all duration-200"
+          style={{ background: 'rgba(30,41,59,0.8)', border: '1px solid rgba(51,65,85,0.5)', color: '#64748b' }}
+          onMouseEnter={e => { e.currentTarget.style.color = '#f59e0b'; e.currentTarget.style.borderColor = 'rgba(245,158,11,0.3)'; }}
+          onMouseLeave={e => { e.currentTarget.style.color = '#64748b'; e.currentTarget.style.borderColor = 'rgba(51,65,85,0.5)'; }}>
+          {darkMode ? <Sun size={16} /> : <Moon size={16} />}
         </button>
 
-        {/* User Profile */}
-        <button className="flex items-center gap-2.5 pl-3 pr-3 py-2 rounded-xl bg-slate-800/60 border border-slate-700/50 hover:border-indigo-500/40 hover:bg-indigo-500/10 transition-all duration-200 group">
-          <div
-            className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0"
-            style={{ background: 'linear-gradient(135deg, #8b5cf6, #06b6d4)' }}
-          >
-            <User size={14} className="text-white" />
+        {/* User */}
+        <button className="flex items-center gap-2.5 pl-3 pr-3 py-2 rounded-xl transition-all duration-200"
+          style={{ background: 'rgba(30,41,59,0.8)', border: '1px solid rgba(51,65,85,0.5)' }}
+          onMouseEnter={e => e.currentTarget.style.borderColor = 'rgba(139,92,246,0.4)'}
+          onMouseLeave={e => e.currentTarget.style.borderColor = 'rgba(51,65,85,0.5)'}>
+          <div className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0"
+            style={{ background: 'linear-gradient(135deg, #8b5cf6, #06b6d4)' }}>
+            <User size={13} className="text-white" />
           </div>
           <div className="hidden md:block text-left">
             <p className="text-xs font-semibold text-white leading-tight">Siddharth V.</p>
-            <p className="text-xs text-slate-500 leading-tight">Admin</p>
+            <p className="text-xs text-slate-500 leading-tight">Store Admin</p>
           </div>
-          <ChevronDown size={13} className="text-slate-500 group-hover:text-indigo-400 transition-colors" />
+          <ChevronDown size={12} className="text-slate-500" />
         </button>
       </div>
     </header>
